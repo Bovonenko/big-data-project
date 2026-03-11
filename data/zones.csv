@@ -1,0 +1,13 @@
+zone_id,zone_name,avg_distance_km,density_class
+Z01,Střed,2.1,high
+Z02,Žabovřesky,3.4,high
+Z03,Líšeň,5.8,medium
+Z04,Kohoutovice,4.9,medium
+Z05,Bystrc,7.2,low
+Z06,Řečkovice,5.1,medium
+Z07,Vinohrady,4.3,medium
+Z08,Černovice,6.1,low
+Z09,Slatina,6.7,low
+Z10,Bohunice,4.0,medium
+Z11,Staré Brno,2.8,high
+Z12,Husovice,3.6,medium

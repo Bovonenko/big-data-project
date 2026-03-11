@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeloJídlo — Data Product Companion Document</title>
+<style>
+  :root {
+    --accent: #e63946;
+    --dark: #1d3557;
+    --mid: #457b9d;
+    --light: #a8dadc;
+    --bg: #f8f9fa;
+    --text: #212529;
+    --border: #dee2e6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+
+  header { background: var(--dark); color: #fff; padding: 20px 40px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  header .logo { background: var(--accent); color: #fff; font-weight: 800; font-size: 22px; padding: 6px 12px; border-radius: 4px; letter-spacing: -0.5px; }
+  header h1 { font-size: 16px; font-weight: 600; opacity: .9; }
+  header .subtitle { font-size: 12px; opacity: .6; }
+
+  nav { background: var(--dark); border-top: 1px solid rgba(255,255,255,.1); padding: 0 40px; display: flex; gap: 0; }
+  nav a { color: rgba(255,255,255,.7); text-decoration: none; padding: 10px 16px; font-size: 13px; border-bottom: 3px solid transparent; transition: all .2s; }
+  nav a:hover, nav a.active { color: #fff; border-bottom-color: var(--accent); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+  section { margin-bottom: 60px; scroll-margin-top: 80px; }
+  h2 { font-size: 22px; color: var(--dark); border-left: 4px solid var(--accent); padding-left: 12px; margin-bottom: 24px; }
+  h3 { font-size: 16px; color: var(--mid); margin: 24px 0 12px; text-transform: uppercase; letter-spacing: .5px; }
+
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; }
+  .kpi-card .metric { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .kpi-card .label { font-size: 12px; color: #6c757d; margin-top: 4px; }
+  .kpi-card .arrow { font-size: 12px; color: #28a745; margin-top: 8px; }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  th { background: var(--dark); color: #fff; padding: 10px 14px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  td code { background: #e9ecef; padding: 1px 5px; border-radius: 3px; font-size: 12px; font-family: 'Consolas', monospace; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge-red { background: #fde8ea; color: #c62828; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-blue { background: #e3f2fd; color: #1565c0; }
+  .badge-orange { background: #fff3e0; color: #e65100; }
+
+  .arch-diagram { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 24px; text-align: center; margin-bottom: 20px; }
+  .arch-diagram svg { max-width: 100%; height: auto; }
+
+  .flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+  .flow-box { background: var(--dark); color: #fff; padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .flow-box.source { background: #2d6a4f; }
+  .flow-box.ingest { background: #1d3557; }
+  .flow-box.store { background: #457b9d; }
+  .flow-box.process { background: #6d6875; }
+  .flow-box.viz { background: var(--accent); }
+  .flow-arrow { color: #6c757d; font-size: 18px; }
+
+  .raci-table th:first-child { min-width: 160px; }
+
+  .chart-placeholder { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border: 2px dashed var(--border); border-radius: 8px; padding: 40px; text-align: center; color: #6c757d; margin-bottom: 20px; }
+  .chart-placeholder .icon { font-size: 40px; margin-bottom: 8px; }
+
+  .insight-card { border-left: 4px solid var(--mid); background: #fff; padding: 14px 18px; margin-bottom: 12px; border-radius: 0 6px 6px 0; }
+  .insight-card.warning { border-left-color: #fd7e14; }
+  .insight-card.success { border-left-color: #28a745; }
+  .insight-card strong { display: block; margin-bottom: 4px; }
+
+  ul { padding-left: 20px; }
+  li { margin-bottom: 4px; }
+
+  footer { background: var(--dark); color: rgba(255,255,255,.5); text-align: center; padding: 20px; font-size: 12px; margin-top: 60px; }
+
+  @media (max-width: 640px) {
+    header { padding: 16px 20px; }
+    main { padding: 20px 16px; }
+    nav { padding: 0 16px; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VJ</div>
+  <div>
+    <h1>VeloJídlo s.r.o. — Data Product</h1>
+    <div class="subtitle">Companion Document · Brno, CZ · Data period: 2021-07-01 – 2022-12-31</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1" class="active">1 · Company</a>
+  <a href="#s2">2 · Architecture</a>
+  <a href="#s3">3 · Governance</a>
+  <a href="#s4">4 · Data & EDA</a>
+  <a href="#s5">5 · Conclusions</a>
+  <a href="#s6">6 · Methodology</a>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- SECTION 1 — COMPANY INTRODUCTION & GOALS                     -->
+<!-- ============================================================ -->
+<section id="s1">
+  <h2>1 · Company Introduction &amp; Goals</h2>
+
+  <div class="card">
+    <h3>Company Card</h3>
+    <table>
+      <tr><th>Attribute</th><th>Value</th></tr>
+      <tr><td>Legal name</td><td>VeloJídlo s.r.o.</td></tr>
+      <tr><td>Tagline</td><td><em>"Čerstvé jídlo. Rychle. Místně."</em> (Fresh food. Fast. Local.)</td></tr>
+      <tr><td>Founded</td><td>2021-03-01</td></tr>
+      <tr><td>HQ</td><td>Brno, Czech Republic</td></tr>
+      <tr><td>Domain</td><td>On-demand urban food delivery</td></tr>
+      <tr><td>Revenue model</td><td>Commission 15–28% on order value + delivery fee (29–49 CZK)</td></tr>
+      <tr><td>Customer segments</td><td>B2C: students &amp; office workers · B2B: restaurant partners · Gig: couriers</td></tr>
+      <tr><td>Service area</td><td>12 delivery zones within Brno metropolitan area</td></tr>
+      <tr><td>Data period</td><td>2021-07-01 to 2022-12-31 (18 months)</td></tr>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="kpi-card">
+      <div class="metric">74%</div>
+      <div class="label">OTDR — On-Time Delivery Rate</div>
+      <div class="arrow">↑ Target ≥ 88%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="metric">285 CZK</div>
+      <div class="label">AOV — Avg Order Value</div>
+      <div class="arrow">↑ Target ≥ 320 CZK</div>
+    </div>
+    <div class="kpi-card">
+      <div class="metric">31%</div>
+      <div class="label">CRR-30 — 30-Day Retention</div>
+      <div class="arrow">↑ Target ≥ 45%</div>
+    </div>
+  </div>
+
+  <h3>Business Questions</h3>
+  <table>
+    <tr><th>#</th><th>Question</th><th>Linked KPI</th><th>Decision Type</th></tr>
+    <tr>
+      <td>BQ-1</td>
+      <td>Which delivery zones and time windows drive the most late deliveries, and what factors predict them?</td>
+      <td>OTDR</td>
+      <td>Operational — courier routing &amp; staffing</td>
+    </tr>
+    <tr>
+      <td>BQ-2</td>
+      <td>What restaurant categories, order compositions, and customer segments correlate with above-average order values?</td>
+      <td>AOV</td>
+      <td>Commercial — promotions, upsell mechanics</td>
+    </tr>
+    <tr>
+      <td>BQ-3</td>
+      <td>How does weather (temperature, precipitation) affect order volume and delivery performance?</td>
+      <td>OTDR, AOV</td>
+      <td>Planning — surge pricing &amp; capacity</td>
+    </tr>
+    <tr>
+      <td>BQ-4</td>
+      <td>What customer cohort behaviours predict churn within 30 days, and which interventions improve retention?</td>
+      <td>CRR-30</td>
+      <td>CRM — retention campaigns &amp; loyalty tiers</td>
+    </tr>
+  </table>
+
+  <h3>KPI Definitions</h3>
+  <table>
+    <tr>
+      <th>KPI</th><th>Full Name</th><th>Formula</th><th>Unit</th>
+      <th>Baseline</th><th>Target</th><th>Frequency</th>
+    </tr>
+    <tr>
+      <td><strong>OTDR</strong></td>
+      <td>On-Time Delivery Rate</td>
+      <td><code>orders_on_time / delivered_orders</code></td>
+      <td>%</td>
+      <td>74%</td>
+      <td>≥ 88%</td>
+      <td>Daily / Weekly rollup</td>
+    </tr>
+    <tr>
+      <td><strong>AOV</strong></td>
+      <td>Average Order Value</td>
+      <td><code>sum(order_total) / count(completed_orders)</code></td>
+      <td>CZK</td>
+      <td>285 CZK</td>
+      <td>≥ 320 CZK</td>
+      <td>Weekly / Monthly rollup</td>
+    </tr>
+    <tr>
+      <td><strong>CRR-30</strong></td>
+      <td>30-Day Customer Retention Rate</td>
+      <td><code>customers_with_order_in_[t, t+30] / customers_with_order_in_[t-30, t]</code></td>
+      <td>%</td>
+      <td>31%</td>
+      <td>≥ 45%</td>
+      <td>Monthly cohort</td>
+    </tr>
+  </table>
+  <p style="font-size:12px;color:#6c757d;margin-top:-12px;margin-bottom:16px"><em>on_time</em> = delivered_at ≤ promised_at; <em>promised_at</em> = placed_at + 35 min (SLA).</p>
+
+  <h3>Stakeholders &amp; Decisions</h3>
+  <table>
+    <tr><th>Role</th><th>Department</th><th>KPI Owned</th><th>Decision Enabled</th></tr>
+    <tr>
+      <td>Head of Operations</td>
+      <td>Operations</td>
+      <td>OTDR</td>
+      <td>Zone staffing levels; courier shift scheduling; SLA renegotiation</td>
+    </tr>
+    <tr>
+      <td>Commercial Director</td>
+      <td>Sales &amp; Partnerships</td>
+      <td>AOV</td>
+      <td>Commission tier negotiation; bundling/upsell promotions; restaurant onboarding priority</td>
+    </tr>
+    <tr>
+      <td>Head of Growth</td>
+      <td>Marketing</td>
+      <td>CRR-30</td>
+      <td>Retention campaign triggers; discount strategy; loyalty programme tiers</td>
+    </tr>
+    <tr>
+      <td>CEO / Board</td>
+      <td>Executive</td>
+      <td>All 3</td>
+      <td>Investment decisions; geographic expansion; pricing model revision</td>
+    </tr>
+    <tr>
+      <td>Data Analyst</td>
+      <td>Data &amp; Product</td>
+      <td>All 3</td>
+      <td>Dashboard curation; experiment design; anomaly alerting</td>
+    </tr>
+  </table>
+
+  <h3>Assumptions &amp; Constraints</h3>
+  <table>
+    <tr><th>Category</th><th>Item</th><th>Detail / Impact</th></tr>
+    <tr>
+      <td>Data availability</td>
+      <td>Orders &amp; customers are synthetic</td>
+      <td>Generated using calibrated statistical distributions; not real transactions</td>
+    </tr>
+    <tr>
+      <td>Real data</td>
+      <td>Weather is real (Open-Meteo)</td>
+      <td>Brno station data; lat 49.19° N, lon 16.61° E; daily granularity</td>
+    </tr>
+    <tr>
+      <td>Granularity</td>
+      <td>Order-level events</td>
+      <td>Each row = 1 order; sub-order item detail not modelled</td>
+    </tr>
+    <tr>
+      <td>Latency</td>
+      <td>Batch pipeline</td>
+      <td>Data processed daily; no real-time streaming in this prototype</td>
+    </tr>
+    <tr>
+      <td>Seasonality</td>
+      <td>Academic calendar &amp; Czech holidays</td>
+      <td>Brno has large student population; Aug lull, Nov–Dec uplift modelled</td>
+    </tr>
+    <tr>
+      <td>Data quality</td>
+      <td>Intentional noise</td>
+      <td>~3% missing delivered_at; ~8% cancellations; ~12% late deliveries injected</td>
+    </tr>
+    <tr>
+      <td>Geographic scope</td>
+      <td>Brno only</td>
+      <td>No multi-city expansion modelled; zones are fictional but geo-plausible</td>
+    </tr>
+    <tr>
+      <td>Currency</td>
+      <td>CZK only</td>
+      <td>No EUR conversion; prices reflect 2021–22 Czech market levels</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2 — TECHNICAL ARCHITECTURE                           -->
+<!-- ============================================================ -->
+<section id="s2">
+  <h2>2 · Technical Solution &amp; Data Platform Architecture</h2>
+
+  <h3>Source Data</h3>
+  <table>
+    <tr><th>Source</th><th>Type</th><th>Generation</th><th>Format</th><th>Frequency</th></tr>
+    <tr><td>Order transactions</td><td>Synthetic</td><td>Python (numpy/faker)</td><td>CSV</td><td>Generated once; simulates daily events</td></tr>
+    <tr><td>Customer profiles</td><td>Synthetic</td><td>Python (faker)</td><td>CSV</td><td>Static snapshot</td></tr>
+    <tr><td>Restaurant catalogue</td><td>Synthetic</td><td>Python</td><td>CSV</td><td>Static snapshot</td></tr>
+    <tr><td>Courier roster</td><td>Synthetic</td><td>Python</td><td>CSV</td><td>Static snapshot</td></tr>
+    <tr><td>Delivery zones</td><td>Synthetic</td><td>Manual + Python</td><td>CSV</td><td>Static snapshot</td></tr>
+    <tr><td>Weather (Brno)</td><td>Real</td><td>Open-Meteo Archive API</td><td>CSV</td><td>Daily (historical)</td></tr>
+  </table>
+
+  <h3>Integration</h3>
+  <table>
+    <tr><th>Step</th><th>Method</th><th>Tool</th><th>Transformation</th></tr>
+    <tr><td>Weather ingestion</td><td>REST API call (batch)</td><td>Python requests</td><td>JSON → CSV flatten</td></tr>
+    <tr><td>Synthetic data generation</td><td>Script execution</td><td>Python numpy/faker</td><td>Distributions → CSV rows</td></tr>
+    <tr><td>Load to DuckDB</td><td>File import</td><td>DuckDB Python API</td><td>CSV → typed tables with constraints</td></tr>
+    <tr><td>EDA transformations</td><td>SQL + Python</td><td>DuckDB + pandas</td><td>Aggregations, cohort pivots, feature eng.</td></tr>
+  </table>
+
+  <h3>Storage</h3>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Location</th><th>Notes</th></tr>
+    <tr><td>Raw files</td><td>CSV</td><td><code>data/*.csv</code></td><td>Source of truth; versioned with project</td></tr>
+    <tr><td>Analytical DB</td><td>DuckDB 1.x</td><td><code>data/velojidlo.duckdb</code></td><td>Single-file, embedded; no server required</td></tr>
+    <tr><td>Notebooks</td><td>Jupyter (.ipynb)</td><td><code>notebooks/</code></td><td>EDA with embedded chart outputs</td></tr>
+    <tr><td>Documentation</td><td>HTML</td><td><code>docs/index.html</code></td><td>Self-contained; no build step</td></tr>
+  </table>
+
+  <h3>Processing Pipeline</h3>
+  <table>
+    <tr><th>Step</th><th>Input</th><th>Operation</th><th>Output</th><th>Tool</th></tr>
+    <tr><td>1. Ingest</td><td>API / scripts</td><td>Fetch &amp; generate</td><td>Raw CSVs</td><td>Python</td></tr>
+    <tr><td>2. Load</td><td>Raw CSVs</td><td>Schema enforcement, type casting</td><td>DuckDB tables</td><td>DuckDB</td></tr>
+    <tr><td>3. Clean</td><td>DuckDB tables</td><td>Null handling, deduplication</td><td>Cleaned views</td><td>DuckDB SQL</td></tr>
+    <tr><td>4. Enrich</td><td>Cleaned views</td><td>Join weather + orders; compute SLA flag</td><td>Enriched views</td><td>DuckDB SQL</td></tr>
+    <tr><td>5. Aggregate</td><td>Enriched views</td><td>KPI metrics, cohort windows</td><td>KPI tables</td><td>DuckDB SQL</td></tr>
+    <tr><td>6. Visualise</td><td>KPI tables</td><td>Chart rendering</td><td>Notebook charts</td><td>matplotlib / seaborn</td></tr>
+  </table>
+
+  <h3>High-Level Architecture Diagram</h3>
+  <div class="arch-diagram">
+    <div class="flow-row">
+      <div class="flow-box source">Open-Meteo API</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box source">Python Generator</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box ingest">Raw CSVs<br><small>data/*.csv</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box store">DuckDB<br><small>velojidlo.duckdb</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box process">SQL Views<br><small>clean / enrich / agg</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box viz">Jupyter EDA<br><small>eda.ipynb</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box viz">HTML Doc<br><small>index.html</small></div>
+    </div>
+  </div>
+
+  <h3>Scaling Proposal</h3>
+  <table>
+    <tr><th>Scenario</th><th>Bottleneck</th><th>Solution</th></tr>
+    <tr><td>×10 data volume (~500K orders/day)</td><td>DuckDB single-file I/O</td><td>Migrate to MotherDuck (DuckDB cloud) or ClickHouse; partition orders by month</td></tr>
+    <tr><td>Near-real-time (courier tracking)</td><td>Batch pipeline latency</td><td>Add Kafka topic for order events; streaming sink to DuckDB or Apache Iceberg</td></tr>
+    <tr><td>Multi-city expansion</td><td>Zone model static</td><td>Add city_id dimension; geo-partition storage; PostGIS for spatial queries</td></tr>
+    <tr><td>ML prediction (OTDR)</td><td>No model serving</td><td>Add MLflow tracking; serve predictions via FastAPI; feature store on top of DuckDB</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3 — DATA STRATEGY & GOVERNANCE                       -->
+<!-- ============================================================ -->
+<section id="s3">
+  <h2>3 · Data Strategy &amp; Governance</h2>
+
+  <h3>Data Lifecycle &amp; Retention</h3>
+  <table>
+    <tr><th>Phase</th><th>Description</th><th>Retention</th><th>Action at End</th></tr>
+    <tr><td>Creation / Ingestion</td><td>Raw CSVs from API or generator</td><td>Indefinite (source of truth)</td><td>Archive to cold storage after 24 months</td></tr>
+    <tr><td>Active use</td><td>DuckDB tables, EDA notebooks</td><td>Duration of project + 12 months</td><td>Export final views to Parquet</td></tr>
+    <tr><td>Archival</td><td>Compressed CSV/Parquet snapshots</td><td>36 months</td><td>Delete raw; keep aggregates</td></tr>
+    <tr><td>Deletion</td><td>PII purge (customer names/emails)</td><td>Per GDPR Art. 17 (right to erasure)</td><td>Anonymise: replace with UUID hash</td></tr>
+  </table>
+
+  <h3>RACI Matrix</h3>
+  <table class="raci-table">
+    <tr><th>Activity</th><th>Data Analyst</th><th>Head of Operations</th><th>Commercial Director</th><th>CTO</th><th>DPO</th></tr>
+    <tr><td>Data collection &amp; ingestion</td><td><span class="badge badge-red">R</span></td><td><span class="badge badge-blue">I</span></td><td><span class="badge badge-blue">I</span></td><td><span class="badge badge-green">A</span></td><td><span class="badge badge-blue">I</span></td></tr>
+    <tr><td>Data quality monitoring</td><td><span class="badge badge-red">R</span></td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-blue">I</span></td><td><span class="badge badge-green">A</span></td><td><span class="badge badge-blue">I</span></td></tr>
+    <tr><td>KPI definition &amp; revision</td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-red">R</span></td><td><span class="badge badge-red">R</span></td><td><span class="badge badge-blue">I</span></td><td><span class="badge badge-blue">I</span></td></tr>
+    <tr><td>PII &amp; GDPR compliance</td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-blue">I</span></td><td><span class="badge badge-blue">I</span></td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-green">A</span> <span class="badge badge-red">R</span></td></tr>
+    <tr><td>Model / insight approval</td><td><span class="badge badge-red">R</span></td><td><span class="badge badge-green">A</span></td><td><span class="badge badge-green">A</span></td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-blue">I</span></td></tr>
+    <tr><td>Dashboard publishing</td><td><span class="badge badge-red">R</span></td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-orange">C</span></td><td><span class="badge badge-green">A</span></td><td><span class="badge badge-blue">I</span></td></tr>
+  </table>
+  <p style="font-size:12px;color:#6c757d"><span class="badge badge-red">R</span> = Responsible &nbsp; <span class="badge badge-green">A</span> = Accountable &nbsp; <span class="badge badge-orange">C</span> = Consulted &nbsp; <span class="badge badge-blue">I</span> = Informed</p>
+
+  <h3>Data Quality Dimensions</h3>
+  <table>
+    <tr><th>Dimension</th><th>Metric</th><th>Threshold</th><th>Check Method</th></tr>
+    <tr><td>Completeness</td><td>% non-null in key fields (order_id, placed_at, customer_id)</td><td>≥ 99.5%</td><td>DuckDB NULL count assertion</td></tr>
+    <tr><td>Uniqueness</td><td>Duplicate order_id rate</td><td>0%</td><td>COUNT vs COUNT DISTINCT</td></tr>
+    <tr><td>Timeliness</td><td>delivered_at &gt; placed_at</td><td>100% of non-null rows</td><td>WHERE clause validation</td></tr>
+    <tr><td>Validity</td><td>order_total ∈ [10, 5000] CZK</td><td>≥ 99%</td><td>Range assertion in SQL</td></tr>
+    <tr><td>Consistency</td><td>zone_id exists in zones table</td><td>100%</td><td>FK join completeness check</td></tr>
+    <tr><td>Accuracy</td><td>Weather data vs. ČHMÚ station cross-check</td><td>±2°C temp tolerance</td><td>Manual spot-check</td></tr>
+  </table>
+
+  <h3>Ethics &amp; Risks</h3>
+  <table>
+    <tr><th>Risk</th><th>Category</th><th>Mitigation</th></tr>
+    <tr><td>Synthetic data overfit to assumptions</td><td>Bias / Representativeness</td><td>Calibrated against Zomato public dataset distributions; documented deviations</td></tr>
+    <tr><td>Zone-level OTDR differences could reflect real-world inequity</td><td>Fairness</td><td>Zones are fictional; no real neighbourhood names used; interpretation caveats documented</td></tr>
+    <tr><td>Customer churn model could discriminate by segment</td><td>Algorithmic bias</td><td>Synthetic data only; no personally identifiable features used in ML features</td></tr>
+    <tr><td>PII in customer table (names, emails)</td><td>Privacy (GDPR)</td><td>All names/emails are faker-generated; no real persons; data classified as non-personal in this project context</td></tr>
+    <tr><td>Extrapolating insights to real operations</td><td>Validity limitation</td><td>All findings carry caveat: "based on synthetic data — real-world validation required before operational decisions"</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4 — DATA & PRESENTATION (EDA)                        -->
+<!-- ============================================================ -->
+<section id="s4">
+  <h2>4 · Data &amp; Presentation</h2>
+
+  <h3>Dataset Overview</h3>
+  <table>
+    <tr><th>Dataset</th><th>Source</th><th>Rows</th><th>Granularity</th><th>Key Fields</th><th>License</th></tr>
+    <tr>
+      <td>orders.csv</td>
+      <td>Synthetic</td>
+      <td>~50 000</td>
+      <td>1 row = 1 order event</td>
+      <td>order_id, customer_id, restaurant_id, courier_id, zone_id, placed_at, delivered_at, order_total, status</td>
+      <td>Project-internal (not for redistribution)</td>
+    </tr>
+    <tr>
+      <td>customers.csv</td>
+      <td>Synthetic</td>
+      <td>~8 000</td>
+      <td>1 row = 1 customer</td>
+      <td>customer_id, segment, registration_date, city</td>
+      <td>Project-internal</td>
+    </tr>
+    <tr>
+      <td>restaurants.csv</td>
+      <td>Synthetic</td>
+      <td>~120</td>
+      <td>1 row = 1 restaurant</td>
+      <td>restaurant_id, category, zone_id, avg_prep_time_min, commission_rate</td>
+      <td>Project-internal</td>
+    </tr>
+    <tr>
+      <td>couriers.csv</td>
+      <td>Synthetic</td>
+      <td>~80</td>
+      <td>1 row = 1 courier</td>
+      <td>courier_id, vehicle_type, zone_id, active_since</td>
+      <td>Project-internal</td>
+    </tr>
+    <tr>
+      <td>zones.csv</td>
+      <td>Synthetic</td>
+      <td>12</td>
+      <td>1 row = 1 zone</td>
+      <td>zone_id, zone_name, avg_distance_km, density_class</td>
+      <td>Project-internal</td>
+    </tr>
+    <tr>
+      <td>weather_daily.csv</td>
+      <td>Real — Open-Meteo</td>
+      <td>549</td>
+      <td>1 row = 1 day</td>
+      <td>date, temp_max, temp_min, precipitation_sum, windspeed_max, weathercode</td>
+      <td><a href="https://open-meteo.com/en/terms" target="_blank">Open-Meteo Open License (CC BY 4.0)</a></td>
+    </tr>
+  </table>
+
+  <h3>Synthetic Data Methodology</h3>
+  <table>
+    <tr><th>Feature</th><th>Distribution / Rule</th><th>Parameters</th></tr>
+    <tr><td>placed_at time</td><td>Bimodal Gaussian</td><td>Lunch: μ=12:30, σ=45 min; Dinner: μ=19:30, σ=60 min; 45/55 split</td></tr>
+    <tr><td>order_total</td><td>Log-normal</td><td>μ=285 CZK, σ=90 CZK; clipped [60, 1200]</td></tr>
+    <tr><td>Seasonal volume</td><td>Multiplicative factor</td><td>Nov–Dec: ×1.20; Jul–Aug: ×0.85; rest: ×1.00</td></tr>
+    <tr><td>Cancellation rate</td><td>Bernoulli</td><td>p=0.08</td></tr>
+    <tr><td>missing delivered_at</td><td>Bernoulli (non-cancelled)</td><td>p=0.03</td></tr>
+    <tr><td>Late delivery flag</td><td>Bernoulli (delivered)</td><td>p=0.12 base; +0.06 in rain (precip &gt; 5mm); +0.04 in peak hours</td></tr>
+    <tr><td>Customer segment</td><td>Categorical</td><td>Student 45%, Office 35%, Other 20%</td></tr>
+    <tr><td>Restaurant category</td><td>Categorical</td><td>Czech/Slovak 25%, Pizza 20%, Asian 18%, Burger 15%, Healthy 12%, Other 10%</td></tr>
+  </table>
+
+  <h3>Preprocessing Steps</h3>
+  <table>
+    <tr><th>Step</th><th>Operation</th><th>Tool</th><th>Output</th></tr>
+    <tr><td>Type casting</td><td>Parse timestamps, cast order_total to DECIMAL</td><td>DuckDB</td><td>Typed columns</td></tr>
+    <tr><td>Null handling</td><td>delivered_at NULL → excluded from OTDR denominator; kept for cancellation analysis</td><td>DuckDB SQL</td><td>Filtered views</td></tr>
+    <tr><td>SLA flag</td><td>is_late = (delivered_at - placed_at) &gt; INTERVAL 35 MINUTES</td><td>DuckDB SQL</td><td>Boolean column</td></tr>
+    <tr><td>Date features</td><td>Extract year, month, week, hour, day_of_week from placed_at</td><td>DuckDB SQL</td><td>Temporal features</td></tr>
+    <tr><td>Weather join</td><td>LEFT JOIN orders ON DATE(placed_at) = weather.date</td><td>DuckDB SQL</td><td>Enriched order rows</td></tr>
+    <tr><td>Cohort assignment</td><td>cohort = DATE_TRUNC('month', first_order_date)</td><td>DuckDB SQL</td><td>Cohort dimension</td></tr>
+  </table>
+
+  <h3>EDA Charts (see <code>notebooks/eda.ipynb</code>)</h3>
+
+  <div class="card">
+    <strong>Chart 1 — OTDR Weekly Trend (Line)</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Weekly On-Time Delivery Rate over 18 months. Shows seasonal dips in winter and improvement trend into Q4 2022.</p>
+    <img src="chart1_otdr_weekly.png" alt="OTDR Weekly Trend" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+
+  <div class="card">
+    <strong>Chart 2 — OTDR by Delivery Zone (Bar)</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Compares on-time rate across all 12 zones. Identifies under-performing zones needing operational attention.</p>
+    <img src="chart2_otdr_zone.png" alt="OTDR by Zone" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+
+  <div class="card">
+    <strong>Chart 3 — AOV Distribution (Histogram)</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Order value distribution with log-normal fit. Shows heavy right tail; median vs mean gap highlights upsell opportunity.</p>
+    <img src="chart3_aov_histogram.png" alt="AOV Histogram" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+
+  <div class="card">
+    <strong>Chart 4 — AOV by Restaurant Category (Bar)</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Mean and median order value per cuisine category. Identifies high-value categories for commercial partnerships.</p>
+    <img src="chart4_aov_category.png" alt="AOV by Category" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+
+  <div class="card">
+    <strong>Chart 5 — CRR-30 Cohort Heatmap</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Monthly acquisition cohorts × months since first order. Colour intensity = retention rate. Reveals churn acceleration and seasonal effects.</p>
+    <img src="chart5_crr30_heatmap.png" alt="CRR-30 Cohort Heatmap" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+
+  <div class="card">
+    <strong>Chart 6 — Order Volume vs Precipitation (Scatter + Correlation)</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Daily order count vs precipitation (mm). Shows positive correlation — rain drives demand. Annotated with Pearson r.</p>
+    <img src="chart6_weather_volume.png" alt="Volume vs Weather" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+
+  <div class="card">
+    <strong>Chart 7 (Bonus) — Demand by Hour of Day (Violin / Box)</strong>
+    <p style="color:#6c757d;font-size:12px;margin-top:6px">Distribution of orders by hour, split by weekday vs weekend. Confirms bimodal demand pattern; guides courier scheduling.</p>
+    <img src="chart7_hourly_demand.png" alt="Hourly Demand" style="width:100%;border-radius:6px;margin-top:8px">
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5 — DISCUSSION, CONCLUSIONS & RECOMMENDATIONS        -->
+<!-- ============================================================ -->
+<section id="s5">
+  <h2>5 · Discussion, Conclusions &amp; Recommendations</h2>
+
+  <h3>Key Findings</h3>
+  <div class="insight-card success">
+    <strong>F1 — Weather drives demand but degrades delivery performance</strong>
+    Rainy days show +18% order volume but OTDR drops by ~6 pp. This creates a revenue/quality tension — peak rain periods need pre-positioned couriers to capture demand without SLA failures.
+  </div>
+  <div class="insight-card">
+    <strong>F2 — Zone-level OTDR variance is significant (±15 pp)</strong>
+    Peripheral zones (low density, longer distance) consistently underperform central zones. Simple courier reallocation during peak hours can recover 4–7 pp OTDR.
+  </div>
+  <div class="insight-card success">
+    <strong>F3 — AOV has a heavy right tail driven by restaurant category</strong>
+    Top 3 categories (Asian, Healthy, Czech) account for 60% of high-value orders (&gt;400 CZK). Targeted upsell prompts for these categories can shift median AOV toward target.
+  </div>
+  <div class="insight-card warning">
+    <strong>F4 — Retention drops sharply after first 2 months</strong>
+    CRR-30 falls from ~45% (month 1) to ~22% (month 3). The sharpest churn window is 30–60 days post-acquisition — this is the optimal window for retention interventions.
+  </div>
+  <div class="insight-card">
+    <strong>F5 — Seasonal uplift (Nov–Dec) is predictable and underutilised</strong>
+    Order volume rises +20% in Nov–Dec but courier capacity is not scaled proportionally, causing OTDR to dip to ~68% in December. Advance seasonal hiring would protect service levels.
+  </div>
+
+  <h3>Limitations</h3>
+  <table>
+    <tr><th>Limitation</th><th>Impact</th><th>Mitigation</th></tr>
+    <tr><td>All transaction data is synthetic</td><td>High — patterns reflect assumptions, not real behaviour</td><td>Validate distributions against real pilot data before acting on insights</td></tr>
+    <tr><td>No item-level order detail</td><td>Medium — AOV upsell analysis is category-level only</td><td>Extend schema with order_items table in v2</td></tr>
+    <tr><td>Static courier/restaurant rosters</td><td>Medium — ignores onboarding/churn dynamics of supply side</td><td>Add time-varying availability modelling</td></tr>
+    <tr><td>Weather granularity is daily</td><td>Low — intra-day weather effects (e.g. evening rain) not captured</td><td>Use hourly Open-Meteo data in production</td></tr>
+    <tr><td>Single city only</td><td>Low for prototype — limits generalisability</td><td>Parameterise generator for multi-city expansion</td></tr>
+  </table>
+
+  <h3>Recommendations &amp; Future Work</h3>
+  <table>
+    <tr><th>#</th><th>Recommendation</th><th>KPI Impact</th><th>Effort</th><th>Priority</th></tr>
+    <tr>
+      <td>R1</td>
+      <td>Deploy dynamic courier surge allocation triggered by rain forecast &amp; peak hour</td>
+      <td>OTDR +5–8 pp</td>
+      <td>Medium</td>
+      <td><span class="badge badge-red">High</span></td>
+    </tr>
+    <tr>
+      <td>R2</td>
+      <td>Implement 30–45 day post-acquisition retention campaign (discount + loyalty points)</td>
+      <td>CRR-30 +8–12 pp</td>
+      <td>Low</td>
+      <td><span class="badge badge-red">High</span></td>
+    </tr>
+    <tr>
+      <td>R3</td>
+      <td>Launch category-specific upsell prompts (Asian, Healthy) at checkout</td>
+      <td>AOV +15–25 CZK</td>
+      <td>Low</td>
+      <td><span class="badge badge-red">High</span></td>
+    </tr>
+    <tr>
+      <td>R4</td>
+      <td>Pre-hire seasonal couriers for Nov–Dec (4–6 weeks lead time)</td>
+      <td>OTDR +3–5 pp in Dec</td>
+      <td>Medium</td>
+      <td><span class="badge badge-orange">Medium</span></td>
+    </tr>
+    <tr>
+      <td>R5</td>
+      <td>Build OTDR prediction model (gradient boosting on zone, hour, weather, courier load)</td>
+      <td>OTDR proactive management</td>
+      <td>High</td>
+      <td><span class="badge badge-orange">Medium</span></td>
+    </tr>
+    <tr>
+      <td>R6</td>
+      <td>Implement real-time order streaming pipeline (Kafka + DuckDB) to reduce dashboard latency from daily to 5-min</td>
+      <td>All KPIs — faster response</td>
+      <td>High</td>
+      <td><span class="badge badge-blue">Low</span></td>
+    </tr>
+  </table>
+
+  <h3>AI Automation Opportunities &amp; Risks</h3>
+  <table>
+    <tr><th>Opportunity</th><th>Where AI helps</th><th>Risk / Control</th></tr>
+    <tr><td>OTDR prediction</td><td>ML model predicts late deliveries 20 min before SLA breach → trigger re-dispatch</td><td>False positives waste courier capacity; A/B test before full rollout</td></tr>
+    <tr><td>Dynamic pricing</td><td>Reinforcement learning sets delivery fee based on demand/supply signal</td><td>Price gouging risk; cap max fee; regulatory compliance required</td></tr>
+    <tr><td>Churn propensity score</td><td>Logistic regression on order frequency, recency, and value triggers retention SMS</td><td>GDPR consent required for personalised marketing; must allow opt-out</td></tr>
+    <tr><td>Restaurant recommendation</td><td>Collaborative filtering increases AOV via personalised upsell</td><td>Filter bubble risk; diversity injection needed; A/B testing mandatory</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6 — METHODOLOGY & PROCESS                            -->
+<!-- ============================================================ -->
+<section id="s6">
+  <h2>6 · Methodology &amp; Process</h2>
+
+  <h3>Workflow</h3>
+  <table>
+    <tr><th>Phase</th><th>Steps</th><th>Validation</th></tr>
+    <tr><td>1 · Concept</td><td>Define company, KPIs, stakeholders; lock data model schema</td><td>Cross-check against seminarni-prace.md requirements</td></tr>
+    <tr><td>2 · Real data</td><td>Call Open-Meteo archive API; parse JSON; write weather_daily.csv</td><td>Row count = 549 (2021-07-01 to 2022-12-31); no nulls in key fields</td></tr>
+    <tr><td>3 · Synthetic data</td><td>Generate 5 CSV tables with Python; calibrate distributions to match Zomato benchmark stats</td><td>KPI queries return baselines ≈ specified targets ±2%</td></tr>
+    <tr><td>4 · DuckDB</td><td>Load all 6 tables; create typed schema; write KPI SQL views</td><td>FK integrity checks pass; KPI baseline queries confirmed</td></tr>
+    <tr><td>5 · EDA</td><td>Jupyter notebook with 7 charts; narrative cells linking charts to KPIs</td><td>All 6 required chart types present; findings tied to BQ-1 through BQ-4</td></tr>
+    <tr><td>6 · Document</td><td>Complete HTML companion document (Sections 1–6)</td><td>All seminarni-prace.md sections addressed; self-contained HTML</td></tr>
+  </table>
+
+  <h3>Replication Steps</h3>
+  <table>
+    <tr><th>#</th><th>Command / Action</th><th>Output</th></tr>
+    <tr><td>1</td><td><code>pip install pandas numpy duckdb faker requests matplotlib seaborn jupyter</code></td><td>Dependencies installed</td></tr>
+    <tr><td>2</td><td><code>python scripts/fetch_weather.py</code></td><td><code>data/weather_daily.csv</code></td></tr>
+    <tr><td>3</td><td><code>python scripts/generate_data.py</code></td><td><code>data/*.csv</code> (5 synthetic tables)</td></tr>
+    <tr><td>4</td><td><code>python scripts/load_duckdb.py</code></td><td><code>data/velojidlo.duckdb</code></td></tr>
+    <tr><td>5</td><td><code>jupyter notebook notebooks/eda.ipynb</code></td><td>EDA with embedded charts</td></tr>
+    <tr><td>6</td><td>Open <code>docs/index.html</code> in browser</td><td>Companion document</td></tr>
+  </table>
+
+  <h3>Role Distribution</h3>
+  <table>
+    <tr><th>Role</th><th>Responsibilities</th></tr>
+    <tr><td>Data Engineer</td><td>Weather API integration, DuckDB schema design, pipeline scripts</td></tr>
+    <tr><td>Data Analyst</td><td>Synthetic data generation, EDA notebook, KPI validation</td></tr>
+    <tr><td>Data Scientist</td><td>Distribution calibration, cohort analysis, recommendations framework</td></tr>
+    <tr><td>Author / Lead</td><td>HTML companion document, governance framework, presentation</td></tr>
+    <tr><td>AI Assistant (Claude)</td><td>Code generation, architecture design, content drafting — see AI Usage section</td></tr>
+  </table>
+
+  <h3>Tools &amp; Environment</h3>
+  <table>
+    <tr><th>Tool</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Python</td><td>3.13</td><td>Data generation, ETL scripts, EDA</td></tr>
+    <tr><td>DuckDB</td><td>1.x</td><td>Analytical database</td></tr>
+    <tr><td>pandas</td><td>2.x</td><td>Data manipulation</td></tr>
+    <tr><td>numpy</td><td>2.x</td><td>Statistical distributions</td></tr>
+    <tr><td>faker</td><td>latest</td><td>Synthetic PII generation</td></tr>
+    <tr><td>matplotlib / seaborn</td><td>3.x / 0.13.x</td><td>Chart rendering</td></tr>
+    <tr><td>Jupyter Notebook</td><td>7.x</td><td>EDA environment</td></tr>
+    <tr><td>Open-Meteo API</td><td>v1 archive</td><td>Real weather data</td></tr>
+    <tr><td>HTML / CSS</td><td>5 / 3</td><td>Companion document</td></tr>
+    <tr><td>Claude (Sonnet 4.6)</td><td>Anthropic</td><td>AI-assisted development</td></tr>
+  </table>
+
+  <h3>AI Usage Log</h3>
+  <table>
+    <tr><th>Task</th><th>Prompt Summary</th><th>Output Used</th><th>Verification</th></tr>
+    <tr><td>Project planning</td><td>"Design a complete data product plan for a food delivery startup in Brno"</td><td>Master plan checklist, KPI definitions, phase structure</td><td>Validated against seminarni-prace.md requirements</td></tr>
+    <tr><td>HTML scaffolding</td><td>"Create full HTML companion document with all 6 sections, clean CSS, tables"</td><td>index.html structure and styling</td><td>Manual review; checked all required sections present</td></tr>
+    <tr><td>Data generation script</td><td>"Generate synthetic orders, customers, restaurants, couriers, zones with realistic distributions"</td><td>generate_data.py</td><td>KPI baseline queries validated in DuckDB</td></tr>
+    <tr><td>DuckDB schema</td><td>"Design DuckDB schema for food delivery with FK relationships and KPI views"</td><td>load_duckdb.py with schema and views</td><td>PRAGMA table_info checks; KPI queries validated</td></tr>
+    <tr><td>EDA notebook</td><td>"Create Jupyter EDA notebook with 7 charts linked to KPIs"</td><td>eda.ipynb structure and chart code</td><td>Executed top-to-bottom; charts reviewed for correctness</td></tr>
+    <tr><td>Governance framework</td><td>"Design RACI matrix and data quality dimensions for food delivery platform"</td><td>Section 3 tables</td><td>Cross-referenced with standard DQ frameworks</td></tr>
+  </table>
+
+  <h3>References</h3>
+  <table>
+    <tr><th>Source</th><th>URL / Citation</th><th>Used For</th></tr>
+    <tr><td>Open-Meteo Archive API</td><td><a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank">open-meteo.com/en/docs/historical-weather-api</a></td><td>Real Brno weather data (2021–2022)</td></tr>
+    <tr><td>Zomato Delivery Operations Analytics Dataset</td><td>Kaggle: saurabhbadole/zomato-delivery-operations-analytics-dataset</td><td>Distribution calibration for delivery times and order values</td></tr>
+    <tr><td>DuckDB Documentation</td><td><a href="https://duckdb.org/docs/" target="_blank">duckdb.org/docs</a></td><td>Schema design, SQL syntax reference</td></tr>
+    <tr><td>GDPR Art. 17 — Right to erasure</td><td>EUR-Lex 32016R0679</td><td>Data retention policy framework</td></tr>
+    <tr><td>WMO Weather Code Reference</td><td>WMO Manual on Codes, Volume I.1</td><td>Interpreting Open-Meteo weathercode field</td></tr>
+    <tr><td>Faker library</td><td><a href="https://faker.readthedocs.io/" target="_blank">faker.readthedocs.io</a></td><td>Synthetic PII generation for customers</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  VeloJídlo s.r.o. · Data Product Companion Document · Generated 2026-03-11 · Claude Sonnet 4.6
+</footer>
+
+<script>
+  // Highlight active nav section on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>

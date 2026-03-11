@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(python scripts/load_duckdb.py 2>&1)"
+    ]
+  }
+}

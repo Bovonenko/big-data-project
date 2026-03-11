@@ -1,0 +1,121 @@
+restaurant_id,name,category,zone_id,avg_prep_time_min,commission_rate,rating,active
+R0001,Hruška,Burger,Z02,15,0.2326,4.6,True
+R0002,Tůmová a.s.,Pizza,Z08,17,0.1849,4.1,True
+R0003,Navrátil o.s.,Healthy,Z02,19,0.2566,4.6,True
+R0004,Horváth,Burger,Z08,21,0.2745,4.1,True
+R0005,Tůmová,Czech/Slovak,Z08,21,0.1493,3.8,True
+R0006,Havlíček,Other,Z02,16,0.1773,3.9,True
+R0007,Blažková,Burger,Z10,20,0.2334,3.5,True
+R0008,Bláha s.r.o.,Healthy,Z05,20,0.2488,3.7,True
+R0009,Němeček k.s.,Czech/Slovak,Z10,32,0.1589,4.0,True
+R0010,Bílek,Asian,Z01,23,0.1933,4.4,True
+R0011,Mareš,Pizza,Z03,10,0.246,4.8,True
+R0012,Pokorná,Other,Z06,9,0.1717,3.5,True
+R0013,Králová,Burger,Z03,23,0.2746,4.3,True
+R0014,Musil Doležalová k.s.,Healthy,Z04,28,0.2735,3.7,True
+R0015,Bartoš Vávrová o.s.,Pizza,Z08,16,0.2288,4.3,True
+R0016,Blažková,Czech/Slovak,Z02,16,0.2149,4.0,True
+R0017,Sedláček Král o.s.,Asian,Z09,32,0.2088,3.4,True
+R0018,Horváth Holub v.o.s.,Czech/Slovak,Z02,11,0.1966,4.5,True
+R0019,Vacek a.s.,Healthy,Z03,12,0.2441,3.9,True
+R0020,Procházka,Burger,Z08,18,0.2413,3.9,True
+R0021,Švecová v.o.s.,Burger,Z10,13,0.2261,3.7,True
+R0022,Jelínek,Pizza,Z03,17,0.2398,3.8,True
+R0023,Hájek Krausová a.s.,Other,Z04,18,0.1364,4.3,True
+R0024,Navrátilová,Healthy,Z12,20,0.2656,4.0,True
+R0025,Macháčková Marek s.r.o.,Burger,Z12,22,0.2362,4.2,True
+R0026,Procházková o.s.,Czech/Slovak,Z07,20,0.2034,4.2,True
+R0027,Hájek Němeček s.r.o.,Asian,Z06,26,0.215,4.6,True
+R0028,Sedláček Dušková a.s.,Czech/Slovak,Z05,8,0.2164,4.0,True
+R0029,Vávra a.s.,Czech/Slovak,Z08,19,0.1946,3.5,True
+R0030,Říhová a.s.,Burger,Z08,10,0.2086,4.5,True
+R0031,Slavíková,Burger,Z04,8,0.2387,4.0,True
+R0032,Fiala,Other,Z01,12,0.1366,4.5,True
+R0033,Novotná,Pizza,Z02,15,0.2096,4.3,True
+R0034,Konečná o.s.,Pizza,Z12,23,0.2502,4.0,True
+R0035,Fialová v.o.s.,Asian,Z06,12,0.2128,4.2,True
+R0036,Pavlíková Staňková k.s.,Czech/Slovak,Z06,20,0.166,4.9,True
+R0037,Soukupová a.s.,Czech/Slovak,Z06,16,0.1597,4.9,True
+R0038,Němec s.r.o.,Asian,Z10,19,0.2007,4.1,True
+R0039,Bednářová Prokop s.r.o.,Czech/Slovak,Z01,28,0.1557,4.2,True
+R0040,Kučerová a.s.,Burger,Z01,17,0.2266,4.5,True
+R0041,Poláková v.o.s.,Pizza,Z04,26,0.2262,3.8,True
+R0042,Pešková Dvořáková o.s.,Healthy,Z06,17,0.2731,4.2,True
+R0043,Kolář Pavlík k.s.,Burger,Z09,11,0.2522,4.1,True
+R0044,Procházka,Pizza,Z06,16,0.1742,4.2,True
+R0045,Malá,Healthy,Z06,19,0.2561,3.8,True
+R0046,Malá Bednářová a.s.,Healthy,Z12,19,0.2514,3.5,True
+R0047,Kolář k.s.,Pizza,Z02,11,0.2283,3.3,True
+R0048,Holub Vaňková s.r.o.,Pizza,Z07,18,0.2523,3.7,True
+R0049,Král o.s.,Burger,Z07,16,0.1987,3.9,True
+R0050,Blažková,Czech/Slovak,Z06,40,0.1682,4.0,True
+R0051,Dušek,Czech/Slovak,Z10,35,0.1918,4.9,True
+R0052,Vlček Mašková v.o.s.,Czech/Slovak,Z04,13,0.1484,4.5,True
+R0053,Pokorný,Healthy,Z12,16,0.2795,3.7,True
+R0054,Bednář,Burger,Z04,8,0.2474,4.2,True
+R0055,Šťastná,Burger,Z07,12,0.2569,3.9,True
+R0056,Slavíková k.s.,Healthy,Z07,19,0.2386,4.0,True
+R0057,Vítková Pešková a.s.,Asian,Z11,30,0.2163,4.2,True
+R0058,Staněk v.o.s.,Asian,Z06,16,0.2214,4.3,True
+R0059,Dušková s.r.o.,Czech/Slovak,Z04,14,0.1847,4.0,True
+R0060,Šťastná,Czech/Slovak,Z01,8,0.1847,4.5,True
+R0061,Jandová Veselá o.s.,Burger,Z05,14,0.2454,3.6,True
+R0062,Hrubý,Asian,Z10,14,0.1827,4.1,True
+R0063,Stejskal,Asian,Z01,18,0.197,5.0,True
+R0064,Janečková,Burger,Z11,10,0.2369,4.2,True
+R0065,Mareš,Burger,Z07,14,0.2477,4.7,True
+R0066,Veselý o.s.,Asian,Z02,9,0.22,4.1,True
+R0067,Žáková,Asian,Z04,11,0.1788,4.3,True
+R0068,Bárta,Pizza,Z07,30,0.2175,4.1,True
+R0069,Šmíd,Czech/Slovak,Z04,9,0.2096,4.0,True
+R0070,Beran Hruška a.s.,Pizza,Z02,11,0.2051,3.8,True
+R0071,Novotný Doležal o.s.,Czech/Slovak,Z08,34,0.1636,4.3,True
+R0072,Hájek,Pizza,Z09,35,0.224,3.8,True
+R0073,Tichá v.o.s.,Healthy,Z02,10,0.2669,4.4,True
+R0074,Vávrová k.s.,Czech/Slovak,Z04,17,0.1802,4.5,True
+R0075,Ježek v.o.s.,Czech/Slovak,Z03,22,0.2066,4.2,True
+R0076,Kříž,Pizza,Z08,28,0.2371,4.0,True
+R0077,Kolářová Moravcová v.o.s.,Pizza,Z09,12,0.2368,4.3,True
+R0078,Kovářová o.s.,Burger,Z09,13,0.2511,4.0,True
+R0079,Sýkora,Asian,Z12,27,0.2466,4.5,True
+R0080,Říhová Pokorná a.s.,Healthy,Z10,20,0.2459,3.4,True
+R0081,Ježková Dostálová s.r.o.,Burger,Z04,13,0.1999,4.0,True
+R0082,Navrátil s.r.o.,Pizza,Z02,17,0.2521,3.3,True
+R0083,Beránek Marešová k.s.,Healthy,Z08,9,0.2408,3.5,True
+R0084,Marešová o.s.,Czech/Slovak,Z11,18,0.1822,4.6,True
+R0085,Fiala s.r.o.,Czech/Slovak,Z12,17,0.2062,4.5,True
+R0086,Dvořák s.r.o.,Czech/Slovak,Z03,21,0.148,3.8,True
+R0087,Fiala Jelínková o.s.,Burger,Z03,12,0.215,3.5,True
+R0088,Říhová Horáková o.s.,Asian,Z01,25,0.168,2.9,True
+R0089,Kadlec,Czech/Slovak,Z02,28,0.1641,3.9,True
+R0090,Lišková,Asian,Z07,23,0.2088,5.0,True
+R0091,Havlíčková,Czech/Slovak,Z07,22,0.1905,4.3,True
+R0092,Havlíčková v.o.s.,Burger,Z05,15,0.2455,3.9,True
+R0093,Horáček s.r.o.,Pizza,Z04,18,0.1917,4.3,True
+R0094,Burešová,Pizza,Z10,13,0.1738,3.5,True
+R0095,Blažková Beranová v.o.s.,Pizza,Z06,19,0.2211,4.0,True
+R0096,Černý,Burger,Z10,14,0.2306,4.1,True
+R0097,Poláková,Pizza,Z12,30,0.2292,4.1,True
+R0098,Horák,Czech/Slovak,Z04,32,0.194,4.4,True
+R0099,Benešová a.s.,Czech/Slovak,Z03,23,0.1828,4.2,True
+R0100,Pavlík o.s.,Other,Z12,13,0.1752,4.4,True
+R0101,Kopecká v.o.s.,Other,Z08,11,0.1646,3.8,True
+R0102,Blažková o.s.,Burger,Z04,20,0.2506,4.5,True
+R0103,Fialová Pavlík s.r.o.,Pizza,Z08,19,0.2059,4.8,True
+R0104,Kratochvílová Horák s.r.o.,Other,Z07,23,0.1564,3.7,True
+R0105,Kovářová,Burger,Z11,8,0.2439,3.7,True
+R0106,Holub o.s.,Burger,Z04,19,0.2564,4.6,True
+R0107,Beránková v.o.s.,Pizza,Z12,20,0.2121,4.0,True
+R0108,Moravec Bednářová s.r.o.,Pizza,Z12,11,0.2304,4.7,True
+R0109,Vlček s.r.o.,Czech/Slovak,Z03,16,0.1747,3.9,True
+R0110,Procházka Dušková a.s.,Other,Z02,22,0.1576,4.7,True
+R0111,Strnadová Tichá k.s.,Asian,Z07,22,0.2166,4.2,True
+R0112,Šmídová,Czech/Slovak,Z01,17,0.1401,4.2,True
+R0113,Král Malý a.s.,Pizza,Z04,17,0.1941,4.7,True
+R0114,Doležal k.s.,Asian,Z06,20,0.1704,4.0,True
+R0115,Kovářová,Czech/Slovak,Z12,21,0.1333,3.7,True
+R0116,Vacková a.s.,Healthy,Z12,26,0.2364,3.9,True
+R0117,Čermák k.s.,Burger,Z02,8,0.255,4.3,True
+R0118,Jandová Kolářová o.s.,Burger,Z11,13,0.2343,3.5,True
+R0119,Jarošová s.r.o.,Pizza,Z02,19,0.224,4.4,True
+R0120,Dvořák k.s.,Asian,Z09,24,0.2218,3.9,True
